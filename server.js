@@ -21,7 +21,7 @@ import { DEMO_USER_ID } from "./src/demo-user.js";
  */
 const PORT = Number(process.env.PORT ?? 3001);
 // Loopback only by default. Set HOST=0.0.0.0 to serve other machines (e.g. in a container).
-const HOST = process.env.HOST ?? "localhost";
+const HOST = process.env.HOST ?? "127.0.0.1";
 const DIST = join(import.meta.dirname, "dist");
 
 async function issueToken() {
