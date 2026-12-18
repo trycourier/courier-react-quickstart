@@ -8,7 +8,7 @@ export default defineConfig({
     // The page fetches /api/courier/token; server.js signs it. Proxying keeps
     // it same-origin, so there is no CORS to configure.
     proxy: {
-      "/api": "http://localhost:3001",
+      "/api": "http://127.0.0.1:3001",
     },
   },
 });
