@@ -5,6 +5,7 @@ import "dotenv/config";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
+import { resolveStaticPath } from "./static.js";
 import Courier from "@trycourier/courier";
 import { DEMO_USER_ID } from "./src/demo-user.js";
 
@@ -19,6 +20,9 @@ import { DEMO_USER_ID } from "./src/demo-user.js";
  * After `npm run build`, this also serves dist/ so `npm start` runs the lot.
  */
 const PORT = Number(process.env.PORT ?? 3001);
+// Loopback only by default. Set HOST=0.0.0.0 to serve other machines (e.g. in a container).
+const HOST = process.env.HOST ?? "localhost";
+const DIST = join(import.meta.dirname, "dist");
 
 async function issueToken() {
   const apiKey = process.env.COURIER_API_KEY;
@@ -77,14 +81,18 @@ const server = createServer(async (req, res) => {
   }
 
   // Serve the built app, so `npm start` needs nothing else running.
+  if (req.method !== "GET" && req.method !== "HEAD") {
+    return res.writeHead(405, { allow: "GET, HEAD" }).end();
+  }
+  const path = resolveStaticPath(DIST, req.url);
+  if (!path) return res.writeHead(404).end("Not found.");
   try {
-    const path = req.url === "/" || !extname(req.url ?? "") ? "index.html" : req.url.slice(1);
-    const file = await readFile(join(import.meta.dirname, "dist", path));
+    const file = await readFile(path);
     res.writeHead(200, { "content-type": TYPES[extname(path)] ?? "application/octet-stream" });
-    res.end(file);
+    res.end(req.method === "HEAD" ? undefined : file);
   } catch {
     res.writeHead(404).end("Not found. Run `npm run build` first, or use `npm run dev`.");
   }
 });
 
-server.listen(PORT, () => console.log(`Courier token server on http://localhost:${PORT}`));
+server.listen(PORT, HOST, () => console.log(`Courier token server on http://${HOST}:${PORT}`));
