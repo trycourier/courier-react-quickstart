@@ -20,18 +20,18 @@
   "dependencies": {
     "@trycourier/courier": "^10.1.0",
     "@trycourier/courier-react": "^9.3.5",
-    "dotenv": "^16.4.7",
+    "dotenv": "^18.0.10",
     "react": "^19.2.0",
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@types/node": "^22.19.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.1.0",
     "concurrently": "^10.0.5",
     "tsx": "^4.19.2",
-    "typescript": "^5.9.0",
+    "typescript": "^7.0.2",
     "vite": "^8.0.0"
   }
 }
